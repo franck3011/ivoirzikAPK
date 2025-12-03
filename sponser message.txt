@@ -1,0 +1,46 @@
+Bonjour,
+Pour diffuser vos pubs sur notre site, merci de me transmettre pour chaque campagne :
+• Une image (.jpg/.png paysage, min 400x300px)
+• Un titre court
+• L’URL vers votre site ou produit
+• Le texte du bouton d’action (Découvrir, Visiter…)
+
+Vous pouvez envoyer plusieurs pubs (max 4).
+
+Exemple visuel possible :
+[screenshot ou extrait HTML plus haut]
+
+Merci,
+L’équipe Ivoire Zik
+
+
+
+Informations à fournir (par pub)
+Image :
+Format recommandé : paysage, 400x300 px minimum (.jpg ou .png).
+
+Titre :
+Court, max 50 caractères.
+
+Lien URL :
+Adresse du site, produit, ou événement à promouvoir.
+
+Texte du bouton :
+(Ex : Découvrir, Visiter, Postuler, etc., max 15 caractères).
+
+
+
+
+ À quoi ça ressemblera sur le site :
+html
+Copier
+Modifier
+<div class="card collab-card">
+  <img src="https://monsite.com/pub.jpg" alt="Ma Super Campagne">
+  <div class="collab-card-body">
+    <h5 class="collab-card-title">Ma Super Campagne</h5>
+    <a href="https://monsite.com/pub" class="btn btn-warning collab-card-cta">
+      Découvrir
+    </a>
+  </div>
+</div>

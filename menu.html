@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact - Ivoire Zik</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" type="text/css" href="bootstrap/css/bootstrap.min.css">
+  <!-- Font Awesome pour icônes -->
+  <link rel="stylesheet" type="text/css" href="ajax/all.min.css">
+
+
+<style>
+    
+    /* Animation partagée pour menu et header */
+      @keyframes float {
+        0%, 100% { transform: translate(0,0) rotate(0deg); }
+        50%      { transform: translate(20px,20px) rotate(45deg); }
+      }
+
+      /* Navbar gradient fixe et animé */
+      .navbar-custom {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 1030;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ff8c00 0%, #25c56e 100%);
+      }
+
+      /* “Nuage” animé derrière la navbar */
+      .navbar-custom::before {
+        content: '';
+        position: absolute;
+        top: -20%; left: -20%;
+        width: 140%; height: 140%;
+        background: linear-gradient(
+          45deg,
+          rgba(255,255,255,0.1),
+          rgba(0,0,0,0.1)
+        );
+        animation: float 5s ease-in-out infinite;
+        z-index: 1;
+      }
+
+      /* Assurer que le contenu (logo & liens) reste au-dessus */
+      .navbar-custom .navbar-brand,
+      .navbar-custom .nav-link,
+      .navbar-toggler-icon {
+        position: relative;
+        z-index: 2;
+        color: #fff !important;
+      }
+
+      /* Lien actif souligné */
+      .navbar-custom .nav-link.active {
+        text-decoration: underline;
+      }
+
+      /* Toggler blanc */
+      .navbar-toggler-icon {
+        filter: invert(1);
+      }
+
+</style>
+
+
+<body>
+    
+    <!-- _navbar.html -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+      <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center" href="index.php">
+          <img src="logo1.png" alt="Logo Ivoire Zik" style="height:32px; margin-right:8px;">
+          Ivoire Zik
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.php">Accueil</a></li>            
+            <li class="nav-item"><a class="nav-link" href="login_artist_espace.php">Espace artiste</a></li>
+            <li class="nav-item"><a class="nav-link" href="musique.php">Musique</a></li>
+            <li class="nav-item"><a class="nav-link" href="vote.php">Vote</a></li>
+            <li class="nav-item"><a class="nav-link" href="classement.php">Classement</a></li>
+            <li class="nav-item"><a class="nav-link" href="vs.php">Le Duel</a></li>
+            <li class="nav-item"><a class="nav-link" href="actualite.php">Actualité</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.php">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.php">À propos</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+</body>

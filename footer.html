@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Classement – Ivoire Zik</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" type="text/css" href="bootstrap/css/bootstrap.min.css">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    html, body {
+      margin: 0; padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+    }
+
+    footer {
+      z-index: 2;
+      background: #181818; color: #ccc;
+      text-align: center; margin-top: 40px;
+    }
+    footer a {
+      color: #f99b16;
+      text-decoration: none !important;  /* <-- Empêche tout soulignement */
+    }
+    footer a:hover {
+      color: #fff;
+      text-decoration: none !important;  /* <-- Même au hover, pas de soulignement */
+    }
+    .social-icons a {
+      display: inline-block;
+      margin: 0 10px;
+      color: #f99b16;
+      transition: color 0.2s;
+      text-decoration: none !important;
+    }
+    .social-icons a:hover {
+      color: #fff;
+      text-decoration: none !important;
+    }
+  </style>
+</head>
+<body>
+<footer>
+  <div class="container text-center py-4">
+    <p style="margin-bottom: 10px;"><a href="contact.php">Nous contacter</a></p>
+    <div class="social-icons mb-2">
+      <a href="https://facebook.com/ivoirezik" target="_blank">
+        <i class="fab fa-facebook fa-lg"></i>
+      </a>
+      <a href="https://twitter.com/ivoirezik" target="_blank">
+        <i class="fab fa-twitter fa-lg"></i>
+      </a>
+      <a href="https://instagram.com/ivoirezik" target="_blank">
+        <i class="fab fa-instagram fa-lg"></i>
+      </a>
+    </div>
+    <p class="mb-1">&copy; <?= date('Y') ?> Ivoire Zik. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<!-- MINI-PLAYER STICKY -->
+<div id="sticky-player" style="display:none;">
+  <div class="sticky-player-inner">
+    <img id="sp-cover" src="uploads/default-cover.jpg" alt="cover">
+    <div class="sp-info">
+      <div id="sp-title">Titre</div>
+      <div id="sp-artist">Artiste</div>
+    </div>
+    <div class="sp-controls">
+      <button id="sp-prev" title="Précédent"><i class="fas fa-backward"></i></button>
+      <button id="sp-playpause" title="Play/Pause"><i class="fas fa-play"></i></button>
+      <button id="sp-next" title="Suivant"><i class="fas fa-forward"></i></button>
+    </div>
+    <!-- Bouton fermer -->
+    <button id="sp-close" title="Fermer le player" style="background:none;border:none;color:#fff;font-size:1.45em;padding:0 12px 0 9px;cursor:pointer;transition:color .16s;">
+      <i class="fas fa-times"></i>
+    </button>
+    <audio id="sp-audio"></audio>
+    <div class="sp-progress-bar">
+      <div id="sp-progress"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  
+#sticky-player {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  width: 100vw;
+  z-index: 9999;
+  background: #232323f9;
+  box-shadow: 0 -2px 22px #000b;
+  padding: 0;
+  border-top: 2.5px solid #ffbe3e;
+}
+.sticky-player-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 8px 20px 7px 12px;
+  gap: 18px;
+  position: relative;
+}
+#sp-cover {
+  width: 50px; height: 50px; border-radius: 9px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px #0005;
+  border: 2px solid #ff8c00;
+}
+.sp-info {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-right: 14px;
+}
+#sp-title {
+  font-size: 1.13em;
+  font-weight: bold;
+  color: #ffbe3e;
+  text-overflow: ellipsis; overflow: hidden; white-space: nowrap;
+  margin-bottom: 2px;
+}
+#sp-artist {
+  font-size: 0.99em; color: #e7e7e7; font-weight: 600;
+  text-overflow: ellipsis; overflow: hidden; white-space: nowrap;
+}
+.sp-controls {
+  display: flex; gap: 10px; align-items: center; margin-right: 12px;
+}
+.sp-controls button {
+  background: #fff; color: #232c2e; border: none; border-radius: 50%;
+  width: 38px; height: 38px; font-size: 1.22em;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .13s, color .13s;
+}
+.sp-controls button:active, .sp-controls button:hover { background: #ff8c00; color: #fff; }
+#sp-close {
+  margin-left: 8px;
+  color: #fff;
+  background: none;
+  border: none;
+  font-size: 1.38em;
+  cursor: pointer;
+  transition: color .16s;
+}
+#sp-close:hover { color: #ff3b30; }
+.sp-progress-bar {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 6px; background: #111;
+  width: 100vw; z-index: 1;
+}
+#sp-progress {
+  background: #ff8c00; height: 100%; width: 0%;
+  transition: width 0.15s; border-radius: 0 4px 4px 0;
+}
+@media (max-width:700px) {
+  .sticky-player-inner {
+    padding: 7px 2vw 7px 2vw; gap: 7px;
+  }
+  #sp-cover { width: 38px; height: 38px; }
+  .sp-controls { margin-right: 0; }
+  #sp-title { font-size: 1em;}
+  #sp-close { font-size: 1.1em; padding: 0 7px;}
+}
+</style>
+
+</body>
+<script>
+window.launchStickyPlayer = function(file, cover, title, artist) {
+  const player = document.getElementById('sticky-player');
+  const audio = document.getElementById('sp-audio');
+  document.getElementById('sp-title').textContent = title;
+  document.getElementById('sp-artist').textContent = artist;
+  document.getElementById('sp-cover').src = cover || 'uploads/default-cover.jpg';
+  audio.src = file;
+  player.style.display = 'block';
+  audio.play();
+  updatePlayPause();
+};
+
+function updatePlayPause() {
+  const audio = document.getElementById('sp-audio');
+  const btn = document.getElementById('sp-playpause');
+  btn.innerHTML = audio.paused ? '<i class="fas fa-play"></i>' : '<i class="fas fa-pause"></i>';
+}
+
+document.getElementById('sp-playpause').onclick = function() {
+  const audio = document.getElementById('sp-audio');
+  if(audio.paused) audio.play();
+  else audio.pause();
+  updatePlayPause();
+};
+
+document.getElementById('sp-audio').onplay = updatePlayPause;
+document.getElementById('sp-audio').onpause = updatePlayPause;
+
+// Progress bar
+document.getElementById('sp-audio').ontimeupdate = function() {
+  const audio = this;
+  const progress = document.getElementById('sp-progress');
+  if(audio.duration) {
+    progress.style.width = ((audio.currentTime/audio.duration)*100) + "%";
+  }
+};
+
+// Next/Prev à personnaliser selon ta logique
+document.getElementById('sp-prev').onclick = function() { /* Ajoute ta logique */ };
+document.getElementById('sp-next').onclick = function() { /* Ajoute ta logique */ };
+
+// BOUTON FERMER — cache le player et stoppe le son
+document.getElementById('sp-close').onclick = function() {
+  const player = document.getElementById('sticky-player');
+  const audio = document.getElementById('sp-audio');
+  audio.pause();
+  audio.currentTime = 0;
+  player.style.display = 'none';
+};
+</script>
+
+</html>
