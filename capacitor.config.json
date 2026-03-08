@@ -1,0 +1,9 @@
+{
+  "appId": "app.lovable.40a882d374ab4927afd70688c56628eb",
+  "appName": "Ivoire Zik",
+  "webDir": "dist",
+  "server": {
+    "url": "https://40a882d3-74ab-4927-afd7-0688c56628eb.lovableproject.com?forceHideBadge=true",
+    "cleartext": true
+  }
+}
